@@ -100,7 +100,7 @@ function render(){
  const q=document.getElementById('search').value.toLowerCase();
  const list=products.filter(p=>(active==='all'||p.cat===active)&&[p.name,p.cpu,p.ram,p.ssd,p.display].join(' ').toLowerCase().includes(q));
  root.innerHTML=list.length?list.map((p,i)=>`<article class="product">
- <div class="product-img"><img src="${p.imageData}" alt="${p.name}" loading="lazy"><span class="badge">${p.badge}</span></div>
+ <div class="product-img"><img src="${p.imageData || p.image}" alt="${p.name}" loading="lazy"><span class="badge">${p.badge}</span></div>
  <div class="product-body"><h3>${p.name}</h3><div class="cpu">${p.cpu}</div>
  <div class="specs"><span>RAM ${p.ram}</span><span>${p.ssd.startsWith('HDD')?p.ssd:'SSD '+p.ssd}</span><span>Display ${p.display}</span><span>${p.extras}</span></div>
  <div class="price-row">${p.old?`<div class="old">${rupiah(p.old)}</div>`:''}<div class="price">${rupiah(p.price)}</div><div class="price-note">Harga katalog • konfirmasi stok</div></div>
