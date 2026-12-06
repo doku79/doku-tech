@@ -104,7 +104,7 @@ function render(){
  <div class="product-body"><h3>${p.name}</h3><div class="cpu">${p.cpu}</div>
  <div class="specs"><span>RAM ${p.ram}</span><span>${p.ssd.startsWith('HDD')?p.ssd:'SSD '+p.ssd}</span><span>Display ${p.display}</span><span>${p.extras}</span></div>
  <div class="price-row">${p.old?`<div class="old">${rupiah(p.old)}</div>`:''}<div class="price">${rupiah(p.price)}</div><div class="price-note">Harga katalog • konfirmasi stok</div></div>
- <div class="product-actions"><a class="mini buy" href="https://wa.me/628156743843?text=${encodeURIComponent('Assalamu’alaikum Doku-Tech, saya tertarik dengan '+p.name+' ('+p.cpu+') harga '+rupiah(p.price)+'. Apakah unit masih tersedia?')}">Beli Sekarang</a><a class="mini" href="https://wa.me/628156743843?text=${encodeURIComponent('Mohon info detail kondisi, spesifikasi, kelengkapan, dan garansi untuk '+p.name+' '+p.cpu+'.')}">Lihat Detail</a></div></div></article>`).join(''):'<div class="empty">Laptop tidak ditemukan. Coba kata kunci lain atau hubungi admin.</div>';
+ <div class="product-actions"><a class="mini buy" href="https://wa.me/628156743843?text=${encodeURIComponent('Assalamu’alaikum Doku-Tech, saya ingin membeli '+p.name+' ('+p.cpu+') dengan harga '+rupiah(p.price)+'. Mohon informasi ketersediaan unit dan proses pembeliannya. Terima kasih.')}">Beli Sekarang</a><a class="mini" href="https://wa.me/628156743843?text=${encodeURIComponent('Mohon info detail kondisi, spesifikasi, kelengkapan, dan garansi untuk '+p.name+' '+p.cpu+'.')}">Lihat Detail</a></div></div></article>`).join(''):'<div class="empty">Laptop tidak ditemukan. Coba kata kunci lain atau hubungi admin.</div>';
 }
 document.querySelectorAll('[data-filter]').forEach(el=>el.addEventListener('click',()=>{
  active=el.dataset.filter;
